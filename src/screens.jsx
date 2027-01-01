@@ -35,6 +35,7 @@ export function Home({ send, onCredits }) {
             <button className="button" onClick={() => send('restore', { state: saved })}>Continuar</button>
           </section>
         )}
+        <p className="notice"><strong>Esto es solo un concepto.</strong> Ningún entrenador ni profesional de la salud revisó los ejercicios.</p>
         <Title>¿Qué quieres entrenar hoy?</Title>
         {AREAS.map(area => (
           <button key={area.id} className="area" data-area={area.id} onClick={() => send('choose', { area: area.id })}>

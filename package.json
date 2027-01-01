@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node --test",
+    "deploy": "./scripts/deploy.sh"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^6.0.1",

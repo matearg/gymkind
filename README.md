@@ -5,6 +5,8 @@
 
 A phone website, in Spanish, that explores one idea: could someone with no gym knowledge finish a whole workout without asking anyone for help?
 
+**Try it:** https://matearg.github.io/gymkind/
+
 You choose an area (legs, torso or core) and it guides you through five exercises: how to recognize the machine, how to set it up, how to do the movement, and when to rest. It ends with a walk on the treadmill.
 
 ## Run it
@@ -14,7 +16,7 @@ npm install
 npm run dev
 ```
 
-`npm test` runs the tests. Built with React and Vite, with no server or accounts. Progress is saved only in your browser.
+`npm test` runs the tests, and `npm run deploy` publishes the site to GitHub Pages. Built with React and Vite, with no server or accounts. Progress is saved only in your browser.
 
 ## Videos
 
