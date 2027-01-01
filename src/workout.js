@@ -30,8 +30,7 @@ function change(state, { type, now }) {
 }
 
 export function workoutReducer(state, action) {
-  if (action.type === 'home') return null
-  if (action.type === 'restore') return action.state
+  if (action.type === 'restore') return { ...action.state, changedAt: action.now }
   if (action.type === 'choose') {
     return {
       area: action.area, phase: 'plan', index: 0, set: 1,
@@ -44,6 +43,7 @@ export function workoutReducer(state, action) {
   const elapsed = action.now - state.changedAt
   if (elapsed >= 0 && elapsed < TAP_GUARD_MS) return state
 
+  if (action.type === 'home') return null
   const changes = change(state, action)
   return changes ? { ...state, ...changes, changedAt: action.now } : state
 }

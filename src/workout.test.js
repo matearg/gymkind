@@ -52,3 +52,13 @@ test('buttons work after the clock moves back', () => {
   const s = run('start', 'setDone')
   assert.equal(reduce(s, { type: 'endRest', now: s.changedAt - 3_600_000 }).phase, 'exercise')
 })
+test('a double tap does not skip the summary', () => {
+  const s = run('start', ...Array(14).fill(['setDone', 'endRest']).flat(), 'setDone', 'endCardio')
+  assert.equal(reduce(s, { type: 'home', now: s.changedAt + 200 }), s)
+})
+test('a double tap on continue does not finish a set', () => {
+  const saved = run('start')
+  const s = reduce(null, { type: 'restore', state: saved, now: T + 3_600_000 })
+  assert.deepEqual(s, { ...saved, changedAt: T + 3_600_000 })
+  assert.equal(reduce(s, { type: 'setDone', now: s.changedAt + 200 }), s)
+})

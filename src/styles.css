@@ -1,0 +1,112 @@
+/* Areas use weight-plate colors: blue, red, yellow */
+:root {
+  --ink: #14213a;
+  --soft: #56617a;
+  --line: #d5dbe6;
+  --floor: #e9edf3;
+  --warn: #c4302b;
+}
+
+[data-area] { --area: #1f56c4; --area-text: #1f56c4; --on-area: #fff; }
+[data-area='torso'] { --area: #c4302b; --area-text: #b02a25; }
+/* Yellow is too light for text on white, and white on yellow is unreadable */
+[data-area='core'] { --area: #f2b705; --area-text: #7a5a00; --on-area: #14213a; }
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--floor);
+  color: var(--ink);
+  font: 1.125rem/1.45 'Atkinson Hyperlegible', Verdana, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: #fff;
+}
+
+main { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 18px; }
+
+footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+footer.plain { position: static; border: 0; }
+
+h1 { font-size: 1.7rem; line-height: 1.15; }
+h1:focus { outline: none; }
+h2 { font-size: 1.25rem; line-height: 1.2; margin-top: 6px; }
+a { color: inherit; }
+.soft { color: var(--soft); font-size: 1rem; }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #1f56c4; outline-offset: 3px; }
+
+.button {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.button.alt { min-height: 50px; background: #fff; color: var(--ink); font-size: 1.0625rem; }
+.link { min-height: 50px; border: 0; background: none; text-decoration: underline; }
+
+.area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+}
+.area:hover { border-color: var(--area); }
+.area strong, .plan strong { display: block; font-size: 1.2rem; line-height: 1.25; }
+.area .soft, .plan span { display: block; }
+.plate { flex: none; width: 50px; height: 50px; border: 14px solid var(--area); border-radius: 50%; }
+
+.resume { display: grid; gap: 10px; padding: 16px; border: 2px solid var(--area); border-radius: 16px; }
+.resume h2 { margin: 0; }
+
+.plan { list-style: none; padding: 0; }
+.plan li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+
+.bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.bar i { height: 8px; border-radius: 4px; background: var(--line); }
+.bar i.on { background: var(--area); }
+
+.muscle { color: var(--area-text); font-weight: 700; }
+
+figure { display: grid; gap: 6px; }
+figcaption { color: var(--soft); font-size: 0.9375rem; }
+.media { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--ink); object-fit: cover; }
+.play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; font-size: 1.25rem; font-weight: 700; }
+.triangle { border-style: solid; border-width: 20px 0 20px 34px; border-color: transparent transparent transparent #fff; }
+.notice { padding: 16px; border-radius: 12px; background: var(--floor); }
+
+.count { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 1.3rem; font-weight: 700; }
+.steps { display: grid; gap: 10px; padding-left: 22px; }
+.avoid { padding: 4px 0 4px 12px; border-left: 5px solid var(--warn); }
+
+.rest { align-items: center; justify-content: center; background: var(--area); color: var(--on-area); text-align: center; }
+.rest .button { margin-top: 16px; border-color: #fff; background: #fff; color: var(--ink); }
+.rest :focus-visible { outline-color: var(--on-area); }
+.clock { font-size: 5.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
