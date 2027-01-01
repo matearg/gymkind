@@ -7,7 +7,7 @@ const youtube = (id, title, channel) => ({ type: 'youtube', id, title, channel }
 const startWith = (start, target = '12') =>
   `${start} Si llegas a ${target} y podrías seguir fácilmente, sube un poco en la próxima serie. Si no llegas a ${target} con buena forma, usa menos peso.`
 
-const PIN = 'Pon el pasador en una de las placas más livianas.'
+const PIN = 'La máquina tiene una pila de placas con números y una clavija que se mete entre ellas, llamada pasador. Mete el pasador hasta el fondo en uno de los números más bajos.'
 const DUMBBELLS = 'Empieza con las mancuernas más livianas que encuentres.'
 const DUMBBELL = 'Empieza con una de las mancuernas más livianas.'
 
@@ -21,7 +21,7 @@ const piernas = [
     main: exercise({
       name: 'Prensa de piernas',
       muscle: 'Toda la pierna',
-      find: 'Busca un asiento frente a una plataforma grande y plana para los pies. Algunos gimnasios también tienen una inclinada, donde empujas hacia arriba. Usa la que tiene asiento.',
+      find: 'Busca un asiento frente a una plataforma grande y plana para los pies. Algunos gimnasios también tienen una inclinada, donde empujas hacia arriba. Usa la que se empuja hacia adelante.',
       setup: [
         'Ajusta el asiento para que tus rodillas queden dobladas más o menos en ángulo recto.',
         'Siéntate con la espalda y la cadera bien apoyadas.',
@@ -116,11 +116,11 @@ const piernas = [
       muscle: 'Parte de atrás del muslo',
       find: 'Busca una camilla acolchada con un rodillo en un extremo, para la parte de atrás de los tobillos.',
       setup: [
+        'Ajusta el rodillo para que te quede un poco arriba de los talones.',
         'Acuéstate boca abajo con las rodillas justo fuera del borde de la camilla.',
-        'Ajusta el rodillo para que quede un poco arriba de los talones.',
         'Toma las manijas de adelante.',
       ],
-      weight: startWith('Pon el pasador en una de las placas más livianas. Si la máquina usa discos, empieza con el más pequeño.'),
+      weight: startWith(`${PIN} Si la máquina usa discos, empieza con el más pequeño.`),
       steps: [
         'Dobla las rodillas y lleva los talones hacia los glúteos.',
         'Baja despacio hasta casi estirar las piernas.',
@@ -189,11 +189,12 @@ const piernas = [
       muscle: 'Pantorrillas',
       find: 'Busca un asiento bajo con una almohadilla que va encima de los muslos y una barra para apoyar la punta de los pies.',
       setup: [
+        'Con el seguro puesto, coloca un disco pequeño en el soporte de la máquina. Si tiene dos soportes, pon uno igual en cada lado.',
         'Siéntate y apoya la mitad de adelante de los pies en la barra.',
         'Ajusta la almohadilla para que quede firme sobre los muslos, cerca de las rodillas.',
         'Sube un poco los talones y suelta el seguro con la palanca.',
       ],
-      weight: startWith('Pon un disco pequeño.'),
+      weight: startWith('Empieza con el disco más pequeño. Cambia los discos siempre con el seguro puesto.'),
       steps: [
         'Sube los talones lo más alto que puedas.',
         'Baja despacio hasta sentir que se estira la pantorrilla.',
@@ -220,6 +221,7 @@ const torso = [
       steps: [
         'Empuja las mancuernas hacia arriba hasta que los brazos queden casi estirados.',
         'Baja despacio hasta que queden a la altura del pecho.',
+        'Al terminar, apoya las mancuernas en los muslos y siéntate.',
       ],
       avoid: 'dejar caer los brazos hacia los lados o arquear mucho la espalda.',
       video: wger('pecho-mancuernas', '75/80b9ff28-2c65-4c3d-8dfd-ed573ed60d2c.MP4'),

@@ -33,3 +33,14 @@ test('getExercise follows swaps', () => {
   const s = { area: 'piernas', index: 1, swapped: [false, true, false, false, false] }
   assert.equal(getExercise(s).name, 'Zancada con mancuernas')
 })
+test('the weight pin is explained wherever it is mentioned', () => {
+  const pinned = all.filter(e => e.weight?.includes('pasador'))
+  assert.ok(pinned.length > 0)
+  for (const e of pinned) assert.match(e.weight, /pila de placas con números.*clavija/, e.name)
+})
+test('the seated calf raise is loaded while the safety lock is on', () => {
+  const { setup } = all.find(e => e.video.slug === 'talones-sentado')
+  const load = setup.findIndex(s => s.includes('disco'))
+  const unlock = setup.findIndex(s => s.includes('suelta el seguro'))
+  assert.ok(load >= 0 && load < unlock)
+})

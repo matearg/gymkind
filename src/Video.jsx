@@ -28,6 +28,8 @@ function YouTubeClip({ name, video, onError }) {
             <span aria-hidden="true" className="triangle" />
             Ver video
           </button>}
+      {/* A blocked or slow iframe reports no error, so always say what to do */}
+      {open && <p className="soft">Si el video no carga, sigue los pasos de abajo.</p>}
       <figcaption>YouTube: {video.title}, de {video.channel}</figcaption>
     </figure>
   )

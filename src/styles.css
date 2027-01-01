@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 }
 .button.alt { min-height: 50px; background: #fff; color: var(--ink); font-size: 1.0625rem; }
 .link { min-height: 50px; border: 0; background: none; text-decoration: underline; }
+.exit { align-self: flex-end; min-width: 50px; margin: -16px 0 -14px; }
 
 .area {
   display: flex;
@@ -106,7 +107,8 @@ figcaption { color: var(--soft); font-size: 0.9375rem; }
 .steps { display: grid; gap: 10px; padding-left: 22px; }
 .avoid { padding: 4px 0 4px 12px; border-left: 5px solid var(--warn); }
 
-.rest { align-items: center; justify-content: center; background: var(--area); color: var(--on-area); text-align: center; }
+.rest { position: relative; align-items: center; justify-content: center; background: var(--area); color: var(--on-area); text-align: center; }
+.rest .exit { position: absolute; top: 24px; right: 18px; }
 .rest .button { margin-top: 16px; border-color: #fff; background: #fff; color: var(--ink); }
 .rest :focus-visible { outline-color: var(--on-area); }
 .clock { font-size: 5.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }

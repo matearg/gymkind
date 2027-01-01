@@ -14,6 +14,9 @@ function Title({ children }) {
   return <h1 ref={heading} tabIndex={-1}>{children}</h1>
 }
 
+// Progress stays saved, so the start screen offers to continue
+const Exit = ({ send }) => <button className="link exit" onClick={() => send('home')}>Salir</button>
+
 const Steps = ({ items }) => <ul className="steps">{items.map(item => <li key={item}>{item}</li>)}</ul>
 
 function measure({ seconds, perSide }) {
@@ -88,6 +91,7 @@ export function Exercise({ workout, send }) {
   return (
     <>
       <main>
+        <Exit send={send} />
         <div className="bar" role="img" aria-label={`Ejercicio ${workout.index + 1} de ${EXERCISES}`}>
           {Array.from({ length: EXERCISES }, (_, i) => <i key={i} className={i <= workout.index ? 'on' : ''} />)}
         </div>
@@ -132,6 +136,7 @@ export function Rest({ workout, send }) {
 
   return (
     <main className="rest">
+      <Exit send={send} />
       <Title>Descansa</Title>
       <p className="clock" role="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</p>
       <p>Sigue: {getExercise(workout).name}, serie {workout.set} de {SETS}</p>
@@ -144,6 +149,7 @@ export function Cardio({ send }) {
   return (
     <>
       <main>
+        <Exit send={send} />
         <div>
           <Title>Caminata inclinada</Title>
           <p className="muscle">Trabaja: corazón y piernas</p>
